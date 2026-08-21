@@ -1,0 +1,63 @@
+plugins {
+    // Architectury Loom (same tooling the FTB 1.21.1 jars are built with; plain fabric-loom
+    // rejects those jars with "built with a newer version of Loom")
+    id 'dev.architectury.loom' version '1.17-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = 'https://maven.ftb.dev/releases' }
+    maven { url = 'https://maven.architectury.dev/' }
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    modImplementation "dev.architectury:architectury-fabric:${project.architectury_api_version}"
+    // transitive=false: the FTB poms reference optional compile deps (JEI api, amecs) hosted on
+    // third-party mavens; everything actually needed is declared explicitly here
+    modImplementation("dev.ftb.mods:ftb-library-fabric:${project.ftb_library_version}") { transitive = false }
+    modImplementation("dev.ftb.mods:ftb-teams-fabric:${project.ftb_teams_version}") { transitive = false }
+    modImplementation("dev.ftb.mods:ftb-chunks-fabric:${project.ftb_chunks_version}") { transitive = false }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}

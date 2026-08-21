@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "dev.ftbgc.ftbgranularclaims.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "BasePressurePlateBlockMixin",
+    "BlockItemMixin",
+    "ClaimedChunkManagerImplMixin",
+    "ItemEntityMixin",
+    "ServerGamePacketListenerImplMixin",
+    "ServerPlayerGameModeMixin"
+  ],
+  "client": [
+    "client.ChunkScreenMixin",
+    "client.LargeMapScreenMixin",
+    "client.RegionMapPanelAccessor"
+  ]
+}

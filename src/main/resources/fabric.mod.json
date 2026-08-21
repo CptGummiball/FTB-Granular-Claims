@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "ftb_granular_claims",
+  "version": "${version}",
+  "name": "FTB Granular Claims",
+  "description": "Granular, server-side permission layer on top of FTB Chunks and FTB Teams: separate rules for breaking, placing, interacting, containers, waystones, animals, hostile mobs, villagers and (Easy) NPCs - per team, per chunk and per player.",
+  "authors": [
+    "treem"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.ftbgc.ftbgranularclaims.FTBGranularClaims"
+    ],
+    "client": [
+      "dev.ftbgc.ftbgranularclaims.client.FTBGranularClaimsClient"
+    ]
+  },
+  "mixins": [
+    "ftb_granular_claims.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": ">=0.100.0+1.21",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "architectury": ">=13.0.0",
+    "ftblibrary": ">=2101.1.0 <2102.0.0",
+    "ftbteams": ">=2101.1.0 <2102.0.0",
+    "ftbchunks": ">=2101.1.0 <2102.0.0"
+  },
+  "suggests": {
+    "waystones": "*",
+    "easy_npc": "*"
+  }
+}
