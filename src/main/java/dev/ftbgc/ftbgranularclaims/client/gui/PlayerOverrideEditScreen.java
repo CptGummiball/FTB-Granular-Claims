@@ -66,7 +66,8 @@ public final class PlayerOverrideEditScreen {
             }
         }
 
-        new EditConfigScreen(group).openGui();
+        // autoclose: see ChunkPermissionsEditScreen - closing returns to the player list screen
+        new EditConfigScreen(group).setAutoclose(true).openGui();
     }
 
     private static OverrideValue valueOf(String serialized) {

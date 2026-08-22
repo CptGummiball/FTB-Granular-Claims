@@ -228,7 +228,22 @@ Jede dieser Operationen einmal per GUI und einmal per Command ausführen; Ergebn
 4. Klick in Wildnis → „not claimed (wilderness…)".
 5. Erneut `/ftbgc admin inspect` → Modus aus, normale Interaktion wieder möglich.
 
-## 15. Performance-Stichproben
+## 15. GUI-Schließverhalten (Regression zu v1.0.0)
+
+Chunk-Permission-Editor und Spieler-Override-Editor (beide `EditConfigScreen`-basiert):
+
+| Aktion | Erwartung |
+|---|---|
+| Accept ohne Änderungen | Screen schließt, zurück zum vorherigen Screen (Karte/Claim-Screen bzw. Spielerliste) |
+| Accept mit Änderungen | Änderungen werden gesendet, Screen schließt, GUI zeigt beim erneuten Öffnen den neuen Serverstand |
+| Cancel ohne Änderungen | Screen schließt sofort, nichts wird gesendet |
+| Cancel mit Änderungen | Bestätigungsdialog „Ungespeicherte Änderungen": **Ja** → schließt ohne Speichern; **Nein** → zurück in den Editor, Änderungen bleiben in der Maske |
+| ESC | verhält sich wie Cancel (inkl. Bestätigungsdialog bei Änderungen) |
+| Spieler-Overrides-Liste: ESC | schließt zurück zum vorherigen Screen |
+
+(v1.0.0 hatte hier den Fehler, dass `EditConfigScreen.autoclose` standardmäßig `false` ist und der Screen sich ohne `setAutoclose(true)` nie selbst schließt.)
+
+## 16. Performance-Stichproben
 
 - 200 Spieler-Overrides + 50 Chunk-Overrides: Klick-Latenz unverändert (Auflösung = wenige Map-Lookups, keine Tick-Arbeit).
 - Spieler steht auf Item bei `PICKUP_ITEM=NOBODY`: keine Log-Spam, keine messbare TPS-Last.

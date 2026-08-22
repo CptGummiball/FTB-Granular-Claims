@@ -71,7 +71,11 @@ public final class ChunkPermissionsEditScreen {
             }
         }
 
-        new EditConfigScreen(group).openGui();
+        // autoclose is false by default: without it the screen never closes itself (accept,
+        // cancel and ESC would all leave the player stuck). With it, closing returns to the
+        // previous screen (map / claim screen) - the same pattern FTB Library's own
+        // ConfigManagerClient uses.
+        new EditConfigScreen(group).setAutoclose(true).openGui();
     }
 
     private static AccessLevel levelOf(String serialized) {
