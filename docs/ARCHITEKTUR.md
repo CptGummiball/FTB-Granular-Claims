@@ -21,7 +21,8 @@ dev.ftbgc.ftbgranularclaims
 │   ├── PermissionService         eine Fassade für GUI+Commands+Events (KEINE doppelte Logik)
 │   ├── PermissionResolver        Auflösungsalgorithmus (Kette, Ebenen, Relationship)
 │   ├── ActionType                BREAK/PLACE/INTERACT_BLOCK/USE_ITEM/…
-│   └── InteractionPhase          Thread-Local-Phasenstack (USE_BLOCK/BREAK/PLACE)
+│   └── InteractionPhase          Thread-Local-Phasenstack (USE_BLOCK/BREAK/PLACE);
+│                                 primär auf Paketebene gepflegt (ANALYSE §4)
 ├── target/
 │   ├── PermissionTargetResolver  Kontext → konkrete Permission-Kette
 │   ├── BlockClassifier           Block → Permission (Gruppen, Tags, Heuristik; Cache)

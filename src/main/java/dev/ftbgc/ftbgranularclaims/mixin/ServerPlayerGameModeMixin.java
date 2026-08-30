@@ -9,15 +9,26 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Phase tracking (see {@link InteractionPhase}): marks real right-click block interaction and the
- * block digging path so the combined Fabric protection check can be disambiguated. These are
- * top-level packet handlers, so the phase stack is defensively reset at their heads.
+ * Secondary phase tracking (see {@link InteractionPhase}): the authoritative push happens one
+ * frame up at the packet layer ({@link ServerGamePacketListenerImplMixin}); these hooks cover
+ * code that calls the game-mode methods directly (bot/automation mods, other packet paths).
+ *
+ * <p>{@code priority = 900}: Fabric API fires {@code UseBlockCallback}/{@code AttackBlockCallback}
+ * from HEAD injections into these same methods. When several mixins inject at HEAD of one method
+ * in the same transform session, their callbacks run in <em>application order</em> (all resolve
+ * the original first instruction, so each callback is appended after the previously applied
+ * ones). The lowered priority makes this mixin apply before Fabric API's (default 1000)
+ * regardless of mod registration order, so the phase push always executes before the events -
+ * and with them FTB Chunks' protection check - fire.</p>
+ *
+ * <p>No stack reset here: during a normal packet flow the packet handler has already pushed the
+ * outer phase, which a reset would wipe. Pushes are balanced by the RETURN pops; entries leaked
+ * through third-party cancellations are cleared at the packet layer's top-level resets.</p>
  */
-@Mixin(ServerPlayerGameMode.class)
+@Mixin(value = ServerPlayerGameMode.class, priority = 900)
 public abstract class ServerPlayerGameModeMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"))
     private void ftbgc$pushUseBlock(CallbackInfoReturnable<?> cir) {
-        InteractionPhase.resetForTopLevel();
         InteractionPhase.push(InteractionPhase.Phase.USE_BLOCK);
     }
 
@@ -28,7 +39,6 @@ public abstract class ServerPlayerGameModeMixin {
 
     @Inject(method = "handleBlockBreakAction", at = @At("HEAD"))
     private void ftbgc$pushBreak(CallbackInfo ci) {
-        InteractionPhase.resetForTopLevel();
         InteractionPhase.push(InteractionPhase.Phase.BREAK);
     }
 

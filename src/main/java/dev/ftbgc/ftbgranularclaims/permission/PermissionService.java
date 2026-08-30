@@ -62,6 +62,10 @@ public final class PermissionService {
         ServerLevel level = (ServerLevel) player.level();
         PermissionContext ctx = contextForFtbProtection(player, level, hand, pos, protection, targetEntity);
         if (ctx == null) {
+            if (debugLogging) {
+                FTBGranularClaims.LOGGER.info("[debug] {} unmapped FTB protection {} at {} (phase={}) -> PASS",
+                        player.getGameProfile().getName(), protection, pos.toShortString(), InteractionPhase.current());
+            }
             return PermissionResolver.Resolution.PASS_UNMANAGED;
         }
         // Bucket actions re-resolve the claim at the actual fluid position
