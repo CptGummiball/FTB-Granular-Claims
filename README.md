@@ -60,6 +60,13 @@ Die **spezifischste gesetzte Regel gewinnt und terminiert** – `interact_easy_n
 /ftbgc admin reload | inspect | debug | dump
 ```
 
+Für die gezielte Diagnose von Tesseract-Transfers gibt es auf dem Diagnose-Branch
+`/ftbgc admin tesseract_probe <x> <y> <z>`. Der Befehl zeigt pro Ressourcentyp
+den Kanal, die sichtbaren Kanal-Referenzen und die benachbarten Storages an.
+Er ändert keine Claim-Berechtigungen. Auf beide Tesseracts im selben geladenen
+Chunk angewendet, grenzt er einen fehlenden Fabric-Storage-Lookup von einem
+fehlenden Kanal-Ziel ab.
+
 Alles mit Tab-Vervollständigung. `/ftbgc admin inspect`: anklicken → vollständige Auswertungs-Spur (Ziel, Tags, Kategorie, Kette, Quelle, Ergebnis) — das wichtigste Werkzeug für Modpack-Kompatibilität.
 
 ## Permissions (25)

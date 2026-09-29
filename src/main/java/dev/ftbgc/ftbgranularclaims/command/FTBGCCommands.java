@@ -17,6 +17,7 @@ import dev.ftbgc.ftbgranularclaims.api.ClaimPermission;
 import dev.ftbgc.ftbgranularclaims.api.OverrideValue;
 import dev.ftbgc.ftbgranularclaims.config.GroupsConfig;
 import dev.ftbgc.ftbgranularclaims.debug.InspectManager;
+import dev.ftbgc.ftbgranularclaims.debug.TesseractProbe;
 import dev.ftbgc.ftbgranularclaims.integration.ftbteams.TeamPropertyBridge;
 import dev.ftbgc.ftbgranularclaims.permission.PermissionRegistry;
 import dev.ftbgc.ftbgranularclaims.permission.PermissionService;
@@ -27,6 +28,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -131,6 +133,9 @@ public final class FTBGCCommands {
                                 .executes(ctx -> adminInspect(ctx)))
                         .then(literal("debug")
                                 .executes(ctx -> adminDebug(ctx)))
+                        .then(literal("tesseract_probe")
+                                .then(argument("pos", BlockPosArgument.blockPos())
+                                        .executes(TesseractProbe::run)))
                         .then(literal("dump")
                                 .executes(ctx -> adminDump(ctx))));
     }
